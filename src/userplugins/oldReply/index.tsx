@@ -45,6 +45,11 @@ const preSend = (channelId: string, msg: any, options: any) => {
     sendMessage(channelId, {
         ...msg,
         content: `> ${author} | ${text}\n${msg.content}`
+    }, {
+        allowedMentions: {
+            parse: ["users"], // sem "everyone"  
+            repliedUser: false
+        }
     });
 
     FluxDispatcher.dispatch({ type: "DELETE_PENDING_REPLY", channelId });
