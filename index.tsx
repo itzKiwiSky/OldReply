@@ -26,7 +26,9 @@ const preSend = (channelId: string, msg: any, options: any) => {
 
     // text transformations //
     let text: string = (original.content ?? "").split("\n")[0];
-    if (!text) text = "*anexo ou embed*";
+    if (!text) text = "*file or embed*";
+
+    // remove the rest of the text if passes some threshold //
     if (text.length > settings.store.maxLength)
         text = text.slice(0, settings.store.maxLength) + "…";
 
@@ -42,7 +44,7 @@ const preSend = (channelId: string, msg: any, options: any) => {
     // send message without ref, no native reply //
     sendMessage(channelId, {
         ...msg,
-        content: `> ${text} ${author}\n${msg.content}`
+        content: `> ${author} | ${text}\n${msg.content}`
     });
 
     FluxDispatcher.dispatch({ type: "DELETE_PENDING_REPLY", channelId });
